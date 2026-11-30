@@ -25,7 +25,6 @@ def aplicar_bitflip(
 
     for i in range(len(mudanca_desejada)):
         indice = posicao + i
-        indice_bloco_anterior = indice - 16
 
         # Calcula a máscara, responsável por alterar o trecho original para o trecho desejado
         diferenca = mensagem_original[indice] ^ mudanca_desejada[i]
