@@ -1,0 +1,68 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\nykol\Repositorio\Ufjf\DCC075-Segurança_Sistemas\trabalho-criptografia\grupo10\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\nykol\Repositorio\Ufjf\DCC075-Segurança_Sistemas\trabalho-criptografia\grupo10
+collecting ... collected 23 items
+
+tests/test_ataque_bitflip.py::test_bitflip_em_mensagem_de_dois_blocos Mensagem original: permissao= b'Guest'
+Mensagem alterada: permissao= b'Admin'
+PASSED
+tests/test_ataque_bitflip.py::test_bitflip_em_mensagem_com_mais_de_dois_blocos Mensagem original: permissao= b'Guest'
+Mensagem alterada: permissao= b'Admin'
+PASSED
+tests/test_ataque_ecb_byte_a_byte.py::test_descobrir_tamanho_bloco Tamanho do bloco encontrado: 16
+PASSED
+tests/test_ataque_ecb_byte_a_byte.py::test_descobrir_modo_ecb Modo ECB detectado: True
+PASSED
+tests/test_ataque_ecb_byte_a_byte.py::test_descobrir_tamanho_segredo Tamanho do segredo encontrado: 23
+PASSED
+tests/test_ataque_ecb_byte_a_byte.py::test_recuperar_primeiro_byte Primeiro byte recuperado: b's'
+PASSED
+tests/test_ataque_ecb_byte_a_byte.py::test_recuperar_segredo_completo Segredo recuperado: senha_admin=admin123456
+PASSED
+tests/test_ataque_padding_oracle.py::test_padding_valido PASSED
+tests/test_ataque_padding_oracle.py::test_padding_invalido PASSED
+tests/test_ataque_padding_oracle.py::test_recupera_ultimo_byte último byte original= 97
+Último byte recuperado= 97
+PASSED
+tests/test_ataque_padding_oracle.py::test_recuper_bloco Bloco original: b'Mensagem secreta'
+Bloco recuperado: b'Mensagem secreta'
+PASSED
+tests/test_ataque_padding_oracle.py::test_recupera_mensagem_completa Mensagem original: b'Esta e uma mensagem secreta que possui mais de um bloco para testar o ataque Padding Oracle.'
+Mensagem recuperada: b'Esta e uma mensagem secreta que possui mais de um bloco para testar o ataque Padding Oracle.'
+PASSED
+tests/test_cbc.py::test_cbc_cifra_e_decifra Mensagem original: b'Teste de cifragem do AES-CBC'
+Mensagem cifrada: 4658422da3d2ee68b0a44a649dda9f27255be85c0d18b3c1ba0c8b71a802dac3
+Mensagem decifrada: b'Teste de cifragem do AES-CBC'
+PASSED
+tests/test_cbc_service.py::test_criar_e_decifrar_token Mensagem original: usuario=Nykolas; permissao=Guest
+Mensagem decifrada:  usuario=Nykolas; permissao=Guest
+PASSED
+tests/test_ecb.py::test_ecb_cifra_e_decifra Mensagem original: b'Teste de cifragem do AES-ECB'
+Mensagem cifrada: ddcd5b1dc969470418b23c0bb2ef34a537d43bff8a9b48c07aa603e9992e122c
+Mensagem decifrada: b'Teste de cifragem do AES-ECB'
+PASSED
+tests/test_ecb.py::test_ecb_blocos_iguais_geram_mesmo_texto_cifrado Mensagem original: b'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+Primeiro bloco: b005a9446e15bba2a257a50e7d3f0bb3
+Segundo bloco: b005a9446e15bba2a257a50e7d3f0bb3
+PASSED
+tests/test_ecb_service.py::test_blocos_iguais_geram_cifras_iguais Primeiro bloco 413f7be1bd2511d85cddf5de0914c7aa
+Segundo bloco 413f7be1bd2511d85cddf5de0914c7aa
+PASSED
+tests/test_gcm.py::test_gcm_cifra_e_decifra Mensagem original: b'Teste de cifragem autenticada AES-GCM'
+Mensagem cifrada: f94349c343e8e9e1f6e4583f774bc9fd0130eb0ce0dd58c49fa6391eb53a85f849cf0e7912
+Mensagem decifrada: b'Teste de cifragem autenticada AES-GCM'
+PASSED
+tests/test_gcm.py::test_gcm_rejeita_mensagem_adulterada A mensagem foi modificada, ou a chave está errada!
+PASSED
+tests/test_secure_gcm.py::test_gcm_recupera_mensagem_original Mensagem original: b'usuario=admin; permissao=admin'
+Mensagem recuperada: b'usuario=admin; permissao=admin'
+PASSED
+tests/test_secure_gcm.py::test_gcm_rejeita_mensagem_cifrada_alterada A mensagem foi modificada, autenticação rejeitada!
+PASSED
+tests/test_secure_gcm.py::test_gcm_rejeita_tag_alterada A tag foi modificada, autenticação rejeitada!
+PASSED
+tests/test_secure_gcm.py::test_gcm_rejeita_nonce_alterado O nonce foi modificado, autenticação rejeitada!
+PASSED
+
+============================= 23 passed in 0.20s ==============================
