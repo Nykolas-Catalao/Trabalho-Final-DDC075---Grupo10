@@ -60,28 +60,50 @@ A comparação permite demonstrar a importância da autenticação dos dados e d
 * Proteger adequadamente as chaves criptográficas.
 * Validar os dados recebidos pelos serviços.
 
-## 8. Instalação e execução
-### 8.1. Clonar o repositório
+## 8. Estrutura do projeto
+```
+grupo10/
+├── src/
+│   ├── attacks/
+│   ├── secure/
+│   ├── vulnerable/
+│   └── aes.py
+├── tests/
+├── results/
+│   ├── logs/
+│   └── screenshots/
+├── docs/
+├── README.md
+└── requirements.txt
+```
+
+## 9. Instalação e execução
+### 9.1. Clonar o repositório
 ```bash
 git clone https://github.com/Nykolas-Catalao/Trabalho-Final-DDC075---Grupo10.git
 ```
-### 8.2. Acessar a pasta do projeto
+### 9.2. Acessar a pasta do projeto
 ```bash
-cd grupo10
+cd Trabalho-Final-DDC075---Grupo10
 ```
-### 8.3. Criar o ambiente virtual
+### 9.3. Criar o ambiente virtual
 ```bash
 python -m venv venv
 ```
-### 8.4. Ativar o ambiente virtual
+### 9.4. Ativar o ambiente virtual
+Windows - Git Bash:
 ```bash
 source venv/Scripts/activate
 ```
-### 8.5. Instalar as dependências
+Linux/macOS:
+```bash
+source venv/bin/activate
+```
+### 9.5. Instalar as dependências
 ```bash
 pip install -r requirements.txt
 ```
-## 9. Execução dos testes
+## 10. Execução dos testes
 Para executar todos os testes automatizados:
 ```bash
 python -m pytest tests/ -v
